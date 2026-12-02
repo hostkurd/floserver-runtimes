@@ -20,6 +20,7 @@ if [ $# -ne 3 ]; then
   exit 2
 fi
 PHP=$1 PLATFORM=$2 OUT=$3
+export PLATFORM  # check-spc-lock.py: the lock entries for this platform
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/.." && pwd)
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd)

@@ -13,6 +13,10 @@ is updated in a pull request. php-src is checked against php.net instead
 
 `update` writes the lock for what was downloaded (still checking php-src),
 for a person to review and commit.
+
+A source that differs on one platform (a git checkout made on macOS, a
+tool only macOS downloads) is locked as "<name>@<platform>" beside the
+shared "<name>"; the platform is $PLATFORM (linux-x64 when unset).
 """
 import hashlib
 import json
@@ -73,6 +77,7 @@ def main() -> int:
         print(__doc__, file=sys.stderr)
         return 2
     mode, spc, version = sys.argv[1:4]
+    platform = os.environ.get("PLATFORM") or "linux-x64"
     downloads = os.path.join(spc, "downloads")
     with open(os.path.join(downloads, ".lock.json"), encoding="utf-8") as f:
         spc_lock = json.load(f)
@@ -103,21 +108,23 @@ def main() -> int:
             continue
         seen[name] = {"type": kind, "name": target, "sha256": digest}
         if mode == "check":
-            have = ours.get(name)
+            have = ours.get(f"{name}@{platform}") or ours.get(name)
             if have is None:
-                error(f"{name} ({target}) isn't in php/sources.lock.json: run the workflow with update_lock and review it")
+                error(f"{name} ({target}) isn't in php/sources.lock.json for {platform}: "
+                      "run the workflow with update_lock and review it")
                 ok = False
             elif have.get("sha256") != digest or have.get("name") != target:
                 error(f"{name}: downloaded {target} {digest}, the lock has {have.get('name')} {have.get('sha256')}")
                 ok = False
 
     if mode == "update":
-        merged = dict(ours)
-        merged.update(seen)
+        # This build's sources alone, with its platform: merge-locks.py
+        # puts them into the committed lock.
         with open(sys.argv[4], "w", encoding="utf-8") as f:
             json.dump({"_about": "SHA-256 of every source static-php-cli may use (scripts/check-spc-lock.py). "
                                  "Review changes before merging: they are what goes into FloServer's PHP.",
-                       "sources": dict(sorted(merged.items()))}, f, indent=2)
+                       "platform": platform,
+                       "sources": dict(sorted(seen.items()))}, f, indent=2)
             f.write("\n")
         print(f"lock written: {len(seen)} sources from this build")
     elif ok:
