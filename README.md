@@ -38,7 +38,9 @@ downloads is checked against `php/sources.lock.json` (php-src against
 php.net's published SHA-256) before anything is built, so a library that
 changes stops the build. Then run the **php** workflow with *update_lock*:
 it opens a pull request with the new lock. Review the names and versions,
-merge it, and run the workflow again. `php/pinned-sources.txt` fixes a
+merge it, and run the workflow again. A source that differs on macOS (a
+git checkout, or a tool only macOS downloads) is locked as
+`<name>@macos-arm64` beside Linux's `<name>`. `php/pinned-sources.txt` fixes a
 source to one address when the newest release isn't wanted (Xdebug, whose
 newest is a pre-release).
 
