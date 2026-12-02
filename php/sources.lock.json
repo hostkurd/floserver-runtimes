@@ -79,7 +79,7 @@
     "libaom": {
       "type": "git",
       "name": "libaom",
-      "sha256": "3614873001e842f9c48cc85f8c12e547d27829414f7e777b4bd4370ae3957daa"
+      "sha256": "371a60eeace92cd47b2a14b6b56a2033961c5c09998c0840b6270d49a68b215d"
     },
     "libavif": {
       "type": "archive",
@@ -188,13 +188,18 @@
     },
     "openssl": {
       "type": "archive",
-      "name": "openssl-3.6.5.tar.gz",
-      "sha256": "a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98"
+      "name": "openssl-3.5.10.tar.gz",
+      "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03"
     },
     "pcov": {
       "type": "archive",
       "name": "pcov.tgz",
       "sha256": "23255c8c9335a9636ccb743f5302436a97a582a0bbde9869485be911bbc15da8"
+    },
+    "pkg-config-aarch64-macos@macos-arm64": {
+      "type": "archive",
+      "name": "pkg-config-aarch64-darwin.txz",
+      "sha256": "7541c2f775e6a535acb47c8bab0a60d4c4c13eb62d09df334b21fecedd71a21e"
     },
     "postgresql": {
       "type": "archive",
